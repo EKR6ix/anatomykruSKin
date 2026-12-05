@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BSL Anatomy Exam — Integumentary System (25 Higher-Order Bloom Questions)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --purple-bg: rgba(139, 92, 246, 0.2);
+    --purple-border: #8b5cf6;
+    --purple-text: #d8b4fe;
+    --success-bg: rgba(16, 185, 129, 0.16);
+    --success-border: #10b981;
+    --success-text: #6ee7b7;
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --danger-border: #ef4444;
+    --danger-text: #fca5a5;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: #f59e0b;
+    --warn-text: #fcd34d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Khmer OS Battambang', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #172038 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px 14px 48px;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .title-block h1 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .title-block p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    transition: width 0.35s ease;
+  }
+
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #e2e8f0;
+    min-width: 108px;
+    justify-content: center;
+  }
+
+  .timer-badge.urgent {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+    animation: pulse 0.9s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+  }
+
+  .question-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .bloom-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--purple-bg);
+    border: 1px solid var(--purple-border);
+    color: var(--purple-text);
+  }
+
+  .topic-tag {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.12);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .diagram-box {
+    margin: 12px 0 18px;
+    text-align: center;
+    display: none;
+  }
+
+  .diagram-box.visible {
+    display: block;
+  }
+
+  .question-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .hint-section {
+    margin-bottom: 18px;
+  }
+
+  .hint-btn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .hint-btn:hover { opacity: 0.9; }
+
+  .hint-content {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid var(--warn-border);
+    color: #fde68a;
+    font-size: 0.92rem;
+  }
+
+  .hint-content.show { display: block; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #2f3e57;
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #ecfdf5;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success-border);
+    color: #052e16;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: #fef2f2;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger-border);
+    color: #fff;
+  }
+
+  .feedback-box {
+    display: none;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    margin-bottom: 18px;
+  }
+
+  .feedback-box.show { display: block; }
+
+  .feedback-box h4 {
+    font-size: 0.95rem;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box .status-line {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+
+  .action-btn:hover:not(:disabled) { background: var(--primary-hover); }
+  .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .secondary-btn {
+    background: var(--surface-2);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .secondary-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Summary Screen */
+  .summary-screen { display: none; }
+  .summary-screen.show { display: block; }
+
+  .score-hero {
+    text-align: center;
+    padding: 20px 10px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bloom-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  .stat-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .stat-tile .label {
+    font-size: 0.8rem;
+    color: var(--purple-text);
+    font-weight: 700;
+  }
+
+  .stat-tile .val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .review-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .review-item {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .review-item.is-correct { border-left: 4px solid var(--success-border); }
+  .review-item.is-wrong { border-left: 4px solid var(--danger-border); }
+
+  .review-q {
+    font-weight: 600;
+    margin: 8px 0 10px;
+    color: #fff;
+  }
+
+  .review-ans {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .review-rat {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .header { padding: 16px; }
+    .question-title { font-size: 1rem; }
+    .option-btn { font-size: 0.91rem; padding: 12px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-top">
+      <div class="title-block">
+        <h1>🧬 ប្រព័ន្ធស្បែក និងសរីរាង្គបន្ទាប់បន្សំ (Integumentary System)</h1>
+        <p>UHS Medical Laboratory Anatomy — ផ្អែកលើស្លាយ Dr. PROM Phanit (Khmer-Soviet Friendship Hospital)</p>
+      </div>
+      <div class="timer-badge" id="timerBadge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerText">60s</span>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">🎯 25 Higher-Order Bloom Questions</span>
+      <span class="pill">⚖️ Equal-Length Options</span>
+      <span class="pill">🔀 Fisher-Yates Shuffle</span>
+      <span class="pill">📊 6 Inline SVG Diagrams</span>
+    </div>
+    <div class="status-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="questionCounter">សំណួរទី 1 / 25</span>
+          <span id="liveScoreHeader">ពិន្ទុ: 0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz View -->
+  <div class="card" id="quizCard">
+    <div class="question-meta">
+      <span class="bloom-badge" id="bloomBadge"></span>
+      <span class="topic-tag" id="topicTag"></span>
+    </div>
+    <div id="diagramContainer" class="diagram-box"></div>
+    <div class="question-title" id="questionTitle"></div>
+    <div class="hint-section">
+      <button class="hint-btn" id="hintToggleBtn" onclick="toggleHint()">💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)</button>
+      <div class="hint-content" id="hintContent"></div>
+    </div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="status-line" id="feedbackStatus"></div>
+      <h4>🔬 ការពន្យល់លម្អិតគ្លីនិក &amp; កាយវិភាគ (Clinical &amp; Anatomical Rationale):</h4>
+      <div id="feedbackText"></div>
+    </div>
+    <div class="controls">
+      <span style="font-size:0.9rem; color:var(--text-muted);" id="liveScore">ពិន្ទុ: 0 / 0</span>
+      <button class="action-btn" id="nextBtn" onclick="nextQuestion()" disabled>សំណួរបន្ទាប់ →</button>
+    </div>
+  </div>
+
+  <!-- Summary & Review View -->
+  <div class="card summary-screen" id="summaryScreen">
+    <div class="score-hero">
+      <h2 style="margin-bottom:8px;">📋 លទ្ធផលវិញ្ញាសាប្រព័ន្ធ Integumentary System</h2>
+      <div class="score-big" id="finalScoreBig">0 / 25 (0%)</div>
+      <p id="finalRemark" style="color:var(--text-muted); margin-top:6px;"></p>
+      <div class="bloom-stats" id="bloomStats"></div>
+      <button class="action-btn" onclick="startQuiz()">🔄 ធ្វើតេស្តម្តងទៀត (Shuffle Questions &amp; Options)</button>
+    </div>
+    <div class="review-filters">
+      <h3>ផ្ទាំងពិនិត្យចម្លើយលម្អិត (Answer Review)</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary-btn active" id="filterAllBtn" onclick="renderReview('all')">ទាំងអស់ (25)</button>
+        <button class="secondary-btn" id="filterMissedBtn" onclick="renderReview('missed')">តែសំណួរខុស</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const SVG_BANK = {"svg_epidermis": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Epidermal Strata &amp; Dermal Capillary Diffusion</text>\n  <!-- Stratum Corneum -->\n  <rect x=\"30\" y=\"32\" width=\"280\" height=\"28\" rx=\"4\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.2\"/>\n  <text x=\"170\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#92400e\">Stratum Corneum (Dead cells + Lipids)</text>\n  <!-- Stratum Lucidum -->\n  <rect x=\"30\" y=\"62\" width=\"280\" height=\"18\" rx=\"3\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1\"/>\n  <text x=\"170\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#0369a1\">Stratum Lucidum (Thick skin only)</text>\n  <!-- Stratum Granulosum -->\n  <rect x=\"30\" y=\"82\" width=\"280\" height=\"24\" rx=\"3\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"1.2\"/>\n  <text x=\"170\" y=\"98\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#5b21b6\">Stratum Granulosum (Keratohyalin / Cells Die)</text>\n  <!-- Stratum Spinosum -->\n  <rect x=\"30\" y=\"108\" width=\"280\" height=\"26\" rx=\"3\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"1.2\"/>\n  <text x=\"170\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#9d174d\">Stratum Spinosum (Keratin + Lamellar bodies)</text>\n  <!-- Stratum Basale -->\n  <rect x=\"30\" y=\"136\" width=\"280\" height=\"24\" rx=\"3\" fill=\"#c7d2fe\" stroke=\"#4338ca\" stroke-width=\"1.5\"/>\n  <text x=\"170\" y=\"152\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#312e81\">Stratum Basale (Mitosis + Hemidesmosomes)</text>\n  <!-- Basement membrane -->\n  <line x1=\"30\" y1=\"164\" x2=\"310\" y2=\"164\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-dasharray=\"6,3\"/>\n  <!-- Papillary Dermis -->\n  <rect x=\"30\" y=\"168\" width=\"280\" height=\"40\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/>\n  <path d=\"M55,198 Q95,172 135,198 T215,198 T290,190\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <text x=\"170\" y=\"193\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">Papillary Dermis (Capillary Blood Supply)</text>\n  <!-- Diffusion arrows -->\n  <defs><marker id=\"arrUp\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,8 L4,0 L8,8 Z\" fill=\"#059669\"/></marker></defs>\n  <line x1=\"355\" y1=\"185\" x2=\"355\" y2=\"95\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#arrUp)\"/>\n  <text x=\"368\" y=\"128\" font-size=\"11\" font-weight=\"700\" fill=\"#065f46\">Diffusion of O2</text>\n  <text x=\"368\" y=\"143\" font-size=\"11\" font-weight=\"700\" fill=\"#065f46\">&amp; Nutrients</text>\n  <text x=\"368\" y=\"162\" font-size=\"10\" fill=\"#475569\">(Epidermis = Avascular)</text>\n  <rect x=\"368\" y=\"42\" width=\"175\" height=\"58\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#f59e0b\"/>\n  <text x=\"455\" y=\"60\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">Distance Too Far</text>\n  <text x=\"455\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#78350f\">Nucleus &amp; organelles</text>\n  <text x=\"455\" y=\"89\" text-anchor=\"middle\" font-size=\"10\" fill=\"#78350f\">degenerate -> Cell Death</text>\n</svg>", "svg_melanin": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Melanosome Transfer (Phagocytosis) &amp; Skin Tone</text>\n  <!-- Left: Melanocyte -->\n  <path d=\"M90,155 Q70,130 95,115 Q115,90 140,105 Q175,90 215,72 Q220,78 190,105 Q225,115 245,118 Q240,126 195,126 Q185,155 150,165 Q110,175 90,155 Z\" fill=\"#92400e\" opacity=\"0.88\" stroke=\"#451a03\" stroke-width=\"1.5\"/>\n  <circle cx=\"135\" cy=\"135\" r=\"14\" fill=\"#fef3c7\" stroke=\"#78350f\"/>\n  <text x=\"135\" y=\"139\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#451a03\">Nucleus</text>\n  <!-- Melanosomes moving along dendrite -->\n  <circle cx=\"178\" cy=\"100\" r=\"4\" fill=\"#1c1917\"/><circle cx=\"195\" cy=\"90\" r=\"4\" fill=\"#1c1917\"/>\n  <circle cx=\"212\" cy=\"80\" r=\"4\" fill=\"#1c1917\"/><circle cx=\"210\" cy=\"121\" r=\"4\" fill=\"#1c1917\"/>\n  <circle cx=\"232\" cy=\"121\" r=\"4\" fill=\"#1c1917\"/>\n  <text x=\"135\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350f\">Melanocyte (Stratum Basale)</text>\n  <!-- Right: Keratinocyte phagocytizing tip -->\n  <rect x=\"248\" y=\"45\" width=\"135\" height=\"115\" rx=\"22\" fill=\"#fbcfe8\" stroke=\"#be185d\" stroke-width=\"1.8\"/>\n  <ellipse cx=\"322\" cy=\"105\" rx=\"26\" ry=\"20\" fill=\"#f9a8d4\" stroke=\"#9d174d\"/>\n  <text x=\"322\" y=\"109\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#831843\">DNA Shield</text>\n  <!-- Melanosomes inside keratinocyte -->\n  <circle cx=\"268\" cy=\"78\" r=\"4.5\" fill=\"#1c1917\"/><circle cx=\"282\" cy=\"72\" r=\"4.5\" fill=\"#1c1917\"/>\n  <circle cx=\"305\" cy=\"72\" r=\"4.5\" fill=\"#1c1917\"/><circle cx=\"325\" cy=\"70\" r=\"4.5\" fill=\"#1c1917\"/>\n  <circle cx=\"345\" cy=\"75\" r=\"4.5\" fill=\"#1c1917\"/><circle cx=\"272\" cy=\"118\" r=\"4.5\" fill=\"#1c1917\"/>\n  <text x=\"315\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#9d174d\">Keratinocyte (Phagocytosis)</text>\n  <!-- Legend card -->\n  <rect x=\"400\" y=\"45\" width=\"145\" height=\"125\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/>\n  <text x=\"472\" y=\"65\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">Genetic Factors</text>\n  <circle cx=\"418\" cy=\"88\" r=\"7\" fill=\"#292524\"/>\n  <text x=\"432\" y=\"92\" font-size=\"10\" fill=\"#334155\">Eumelanin (Dark)</text>\n  <circle cx=\"418\" cy=\"114\" r=\"7\" fill=\"#ea580c\"/>\n  <text x=\"432\" y=\"118\" font-size=\"10\" fill=\"#334155\">Pheomelanin (Red)</text>\n  <text x=\"412\" y=\"142\" font-size=\"9.5\" font-weight=\"600\" fill=\"#475569\">• Melanosome size</text>\n  <text x=\"412\" y=\"157\" font-size=\"9.5\" font-weight=\"600\" fill=\"#475569\">• Number &amp; spread</text>\n</svg>", "svg_cleavage": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Reticular Dermis Cleavage Lines &amp; Surgical Incisions</text>\n  <!-- Left Panel: Parallel -->\n  <rect x=\"25\" y=\"35\" width=\"245\" height=\"155\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"147\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#065f46\">Parallel to Cleavage Lines (Optimal)</text>\n  <!-- Collagen fibers -->\n  <line x1=\"45\" y1=\"80\" x2=\"250\" y2=\"80\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"45\" y1=\"100\" x2=\"250\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"45\" y1=\"120\" x2=\"250\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"45\" y1=\"140\" x2=\"250\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Clean narrow cut -->\n  <line x1=\"90\" y1=\"110\" x2=\"205\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <line x1=\"105\" y1=\"103\" x2=\"105\" y2=\"117\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"130\" y1=\"103\" x2=\"130\" y2=\"117\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"155\" y1=\"103\" x2=\"155\" y2=\"117\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"180\" y1=\"103\" x2=\"180\" y2=\"117\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"147\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#047857\">Less gapping • Faster healing • Minimal scar</text>\n  <!-- Right Panel: Across -->\n  <rect x=\"290\" y=\"35\" width=\"245\" height=\"155\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/>\n  <text x=\"412\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">Across Cleavage Lines (Avoid)</text>\n  <line x1=\"310\" y1=\"80\" x2=\"515\" y2=\"80\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"310\" y1=\"100\" x2=\"515\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"310\" y1=\"120\" x2=\"515\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"310\" y1=\"140\" x2=\"515\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <!-- Gapping oval cut -->\n  <ellipse cx=\"412\" cy=\"110\" rx=\"16\" ry=\"34\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2.5\"/>\n  <text x=\"362\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">←</text>\n  <text x=\"448\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">→</text>\n  <text x=\"412\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#b91c1c\">Wide gapping • Infection risk • Heavy scar</text>\n</svg>", "svg_glands": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Skin Glands: Duct Openings &amp; Secretion Targets</text>\n  <!-- Skin layers -->\n  <rect x=\"25\" y=\"45\" width=\"510\" height=\"24\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1\"/>\n  <rect x=\"25\" y=\"69\" width=\"510\" height=\"120\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"1\"/>\n  <text x=\"40\" y=\"61\" font-size=\"10\" font-weight=\"700\" fill=\"#9a3412\">Epidermis</text>\n  <text x=\"40\" y=\"88\" font-size=\"10\" font-weight=\"700\" fill=\"#9d174d\">Dermis</text>\n  <!-- Eccrine Sweat Gland -->\n  <path d=\"M135,45 L135,125 C120,130 155,142 125,152 C110,162 155,172 132,175\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"135\" cy=\"45\" r=\"5\" fill=\"#0369a1\"/>\n  <text x=\"135\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#0369a1\">Sweat Pore</text>\n  <text x=\"135\" y=\"205\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0369a1\">Eccrine (Merocrine)</text>\n  <text x=\"135\" y=\"217\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Direct to surface • Water+Salt</text>\n  <!-- Hair Follicle -->\n  <path d=\"M325,30 L315,165 C315,180 345,180 345,165 L340,45\" fill=\"#78350f\" opacity=\"0.85\"/>\n  <line x1=\"332\" y1=\"15\" x2=\"330\" y2=\"160\" stroke=\"#1c1917\" stroke-width=\"4\"/>\n  <!-- Sebaceous Gland into follicle -->\n  <path d=\"M324,85 C295,75 275,92 288,108 C298,120 315,108 323,98\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n  <text x=\"255\" y=\"132\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#a16207\">Sebaceous</text>\n  <text x=\"255\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#713f12\">Oily Sebum -> Follicle</text>\n  <!-- Apocrine Sweat Gland into follicle -->\n  <path d=\"M342,90 C385,95 420,115 425,140 C405,150 455,162 415,172 C405,180 450,185 435,175\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <text x=\"455\" y=\"128\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5b21b6\">Apocrine Gland</text>\n  <text x=\"455\" y=\"141\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#6b21a8\">Axillae/Genitalia</text>\n  <text x=\"455\" y=\"205\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#5b21b6\">Opens into Hair Follicle</text>\n  <text x=\"455\" y=\"217\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Active at puberty -> Odor via bacteria</text>\n</svg>", "svg_thermo": "<svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">Dermal Thermoregulation: Vasodilation vs Vasoconstriction</text>\n  <!-- Left: Hot / Vasodilation -->\n  <rect x=\"22\" y=\"34\" width=\"250\" height=\"162\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"147\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#c2410c\">High Temp: Vasodilation + Sweat</text>\n  <rect x=\"38\" y=\"65\" width=\"218\" height=\"18\" fill=\"#fed7aa\" stroke=\"#f97316\"/>\n  <text x=\"147\" y=\"78\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9a3412\">Epidermis (Heat Radiates Out ↑↑↑)</text>\n  <path d=\"M55,148 L55,105 Q147,85 238,105 L238,148\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n  <text x=\"147\" y=\"135\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\">Dilated Dermal Arterioles</text>\n  <text x=\"147\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c2d12\">High warm blood flow to surface</text>\n  <text x=\"147\" y=\"180\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#0369a1\">+ Eccrine Sweat Evaporation</text>\n  <!-- Right: Cold / Vasoconstriction -->\n  <rect x=\"288\" y=\"34\" width=\"250\" height=\"162\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"413\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">Cold Temp: Vasoconstriction</text>\n  <rect x=\"304\" y=\"65\" width=\"218\" height=\"18\" fill=\"#dbeafe\" stroke=\"#3b82f6\"/>\n  <text x=\"413\" y=\"78\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e40af\">Epidermis (Heat Loss Reduced ↓)</text>\n  <path d=\"M320,148 L320,105 Q413,88 505,105 L505,148\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n  <text x=\"413\" y=\"135\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">Constricted Dermal Arterioles</text>\n  <text x=\"413\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e40af\">Blood stays in deeper core vessels</text>\n  <text x=\"413\" y=\"180\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">Conserves Core Body Heat</text>\n</svg>", "svg_uv_cancer": "<svg viewBox=\"0 0 560 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px;height:auto;border-radius:10px;background:#f8fafc;\">\n  <text x=\"280\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">UVB vs UVA Skin Penetration &amp; Melanoma ABCDE Rule</text>\n  <!-- Left: Skin Penetration -->\n  <rect x=\"25\" y=\"70\" width=\"255\" height=\"36\" fill=\"#fde68a\" stroke=\"#d97706\"/>\n  <text x=\"34\" y=\"92\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\">Epidermis</text>\n  <rect x=\"25\" y=\"106\" width=\"255\" height=\"62\" fill=\"#fecdd3\" stroke=\"#e11d48\"/>\n  <text x=\"34\" y=\"142\" font-size=\"10\" font-weight=\"700\" fill=\"#9f1239\">Dermis</text>\n  <rect x=\"25\" y=\"168\" width=\"255\" height=\"32\" fill=\"#fef9c3\" stroke=\"#ca8a04\"/>\n  <text x=\"34\" y=\"188\" font-size=\"10\" font-weight=\"700\" fill=\"#854d0e\">Hypodermis</text>\n  <!-- UVB arrow -->\n  <line x1=\"140\" y1=\"32\" x2=\"140\" y2=\"96\" stroke=\"#7c3aed\" stroke-width=\"5\"/>\n  <polygon points=\"132,93 148,93 140,105\" fill=\"#7c3aed\"/>\n  <text x=\"140\" y=\"45\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#5b21b6\" dx=\"-34\">UVB</text>\n  <text x=\"140\" y=\"57\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b21a8\" dx=\"-34\">290-320nm</text>\n  <!-- UVA arrow -->\n  <line x1=\"225\" y1=\"32\" x2=\"225\" y2=\"152\" stroke=\"#2563eb\" stroke-width=\"5\"/>\n  <polygon points=\"217,149 233,149 225,163\" fill=\"#2563eb\"/>\n  <text x=\"225\" y=\"45\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" dx=\"-34\">UVA</text>\n  <text x=\"225\" y=\"57\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1e40af\" dx=\"-34\">320-400nm</text>\n  <!-- Right: ABCDE Box -->\n  <rect x=\"298\" y=\"34\" width=\"242\" height=\"166\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text x=\"419\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5b21b6\">Melanoma Early Detection (ABCDE)</text>\n  <text x=\"312\" y=\"76\" font-size=\"10.5\" fill=\"#1e293b\"><tspan font-weight=\"700\" fill=\"#dc2626\">A</tspan> - Asymmetry (two halves unequal)</text>\n  <text x=\"312\" y=\"96\" font-size=\"10.5\" fill=\"#1e293b\"><tspan font-weight=\"700\" fill=\"#dc2626\">B</tspan> - Border irregular / ragged / notched</text>\n  <text x=\"312\" y=\"116\" font-size=\"10.5\" fill=\"#1e293b\"><tspan font-weight=\"700\" fill=\"#dc2626\">C</tspan> - Color not uniform (multiple shades)</text>\n  <text x=\"312\" y=\"136\" font-size=\"10.5\" fill=\"#1e293b\"><tspan font-weight=\"700\" fill=\"#dc2626\">D</tspan> - Diameter greater than 6 mm</text>\n  <text x=\"312\" y=\"156\" font-size=\"10.5\" fill=\"#1e293b\"><tspan font-weight=\"700\" fill=\"#dc2626\">E</tspan> - Evolving (size, shape, color, bleed)</text>\n  <rect x=\"310\" y=\"168\" width=\"218\" height=\"22\" rx=\"5\" fill=\"#ede9fe\"/>\n  <text x=\"419\" y=\"183\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#5b21b6\">Broad-Spectrum Sunscreen: SPF >= 15</text>\n</svg>"};
+const QUESTION_BANK = [{"id": 1, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Epidermal Nutrition & Keratinization", "svg_id": "svg_epidermis", "question": "អ្នកជំងឺម្នាក់មានរបួសកកិតស្រទាប់លើនៃស្បែក (Epidermis) ដោយគ្មានការហូរឈាមឡើយ ហើយកោសិកានៅស្រទាប់ Stratum granulosum តែងតែងាប់នៅពេលវារំកិលឡើងទៅលើ។ តើយន្តការសរីរវិទ្យាណាពន្យល់ពីបាតុភូតទាំងពីរនេះបានត្រឹមត្រូវបំផុត?", "hint": "ពិចារណាថាតើស្រទាប់ Epidermis មានសរសៃឈាមផ្ទាល់ខ្លួនឬទេ ហើយតើវាទទួលសារធាតុចិញ្ចឹមតាមវិធីណាពីស្រទាប់ខាងក្រោម?", "options": ["Epidermis គ្មានសរសៃឈាម ពឹងការសាយភាយពី Dermis ទើបកោសិកាលើខ្វះអាហារងាប់", "Epidermis មានសរសៃឈាមតូចនៅស្រទាប់លើ ដែលរួមតូចពេលកោសិកាឡើងដល់ផ្ទៃស្បែក", "Epidermis ទទួលអាហារពីក្រពេញញើសផ្ទាល់ តែបាត់បង់ពេលកោសិកាផលិតជាតិខ្លាញ់", "Epidermis ត្រូវបិទសរសៃឈាមដោយ Basement membrane ដើម្បីទប់ស្កាត់ការហូរឈាម"], "correct": 0, "rationale": "ស្រទាប់ Epidermis ជាជាលិកា Stratified squamous epithelium ដែលគ្មានសរសៃឈាមផ្ទាល់ខ្លួន (Avascular) ឡើយ ដូច្នេះរបួសលើ Epidermis មិនហូរឈាមទេ។ វាចិញ្ចឹមដោយការសាយភាយ (Diffusion) ពីសរសៃឈាមតូចៗក្នុង Papillary dermis ដូច្នេះពេលកោសិការំកិលឡើងឆ្ងាយដល់ Stratum granulosum វាខ្វះសារធាតុចិញ្ចឹម រួចស្នូលកោសិការលាយងាប់ក្នុងដំណើរការ Keratinization។"}, {"id": 2, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Basal Cell Junctions (Hemidesmosomes vs Desmosomes)", "svg_id": null, "question": "ក្នុងជំងឺស្បែក Autoimmune មួយប្រភេទ អង្គបដិប្រាណបានបំផ្លាញរចនាសម្ព័ន្ធតភ្ជាប់នៅ Stratum basale បណ្តាលឱ្យស្រទាប់ Epidermis ទាំងមូលរបូតដាច់ចេញពី Basement membrane ខណៈកោសិកានៅជាប់គ្នាល្អ។ តើរចនាសម្ព័ន្ធណាត្រូវបានបំផ្លាញ?", "hint": "ញែកឱ្យដាច់រវាងតំណភ្ជាប់ «កោសិកាទៅកោសិកា» និងតំណភ្ជាប់ «កោសិកាទៅ Basement membrane»។", "options": ["Desmosomes ដែលភ្ជាប់កោសិកាស្បែកជាប់ជាមួយគ្នា", "Hemidesmosomes ដែលភ្ជាប់ទៅ Basement membrane", "Lamellar bodies ដែលបញ្ចេញខ្លាញ់ចន្លោះកោសិកា", "Keratohyalin granules ដែលចងភ្ជាប់សរសៃប្រូតេអ៊ីន"], "correct": 1, "rationale": "នៅក្នុងស្រទាប់ Stratum basale តំណភ្ជាប់ Hemidesmosomes មានតួនាទីយ៉ាងសំខាន់ក្នុងការភ្ជាប់កោសិកា Epidermis ទៅនឹង Basement membrane ចំណែក Desmosomes ភ្ជាប់កោសិកា Keratinocytes ពីមួយទៅមួយ។ ដូច្នេះការបំផ្លាញ Hemidesmosomes ធ្វើឱ្យ Epidermis ទាំងផ្ទាំងរបូតចេញពី Dermis។"}, {"id": 3, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Lamellar Bodies & Permeability Barrier", "svg_id": null, "question": "អ្នកជំងឺម្នាក់មានជំងឺពន្ធុដែលធ្វើឱ្យ Lamellar bodies មិនអាចបញ្ចេញមាតិការបស់វាចូលទៅក្នុងចន្លោះកោសិកានៅ Stratum granulosum បានឡើយ។ តើផលវិបាកគ្លីនិកសំខាន់បំផុតណានឹងកើតមានលើអ្នកជំងឺនេះ?", "hint": "ពិនិត្យមើលថាតើ Lamellar bodies បញ្ចេញសារធាតុអ្វី (ខ្លាញ់ ឬប្រូតេអ៊ីន) ហើយសារធាតុនោះជួយការពារអ្វីក្នុង Stratum corneum?", "options": ["ស្បែកបាត់បង់ជាតិទឹកខ្លាំង បង្កឱ្យខ្សោះជាតិទឹកធ្ងន់ធ្ងរ", "ស្បែកបាត់បង់ពណ៌សម្បុរទាំងស្រុង ដូចករណីជំងឺ Albinism", "ស្បែកបាត់បង់សមត្ថភាពដឹងរំញោចប៉ះស្រាលៗ និងសម្ពាធលើផ្ទៃ", "ស្បែកមិនអាចបង្កើតកោសិកាថ្មីតាមដំណើរការ Mitosis បានឡើយ"], "correct": 0, "rationale": "Lamellar bodies ត្រូវបានបង្កើតនៅ Stratum spinosum រួចផ្លាស់ទីទៅបញ្ចេញជាតិខ្លាញ់ (Lipids ដូចជា Ceramides, Cholesterol, Fatty acids) ចូលក្នុងចន្លោះកោសិកានៅ Stratum granulosum។ ស្រទាប់ខ្លាញ់ជុំវិញកោសិកា Stratum corneum នេះហើយដែលជាជញ្ជាំងការពារការហួតបាត់បង់ជាតិទឹក (Permeability barrier) ដូច្នេះការខ្វះវាធ្វើឱ្យខ្សោះជាតិទឹកធ្ងន់ធ្ងរ។"}, {"id": 4, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Thick Skin vs Thin Skin Histology", "svg_id": null, "question": "ពេលពិនិត្យសំណាកជាលិកាស្បែកក្រោមមីក្រូទស្សន៍ អ្នកបច្ចេកទេសសង្កេតឃើញស្រទាប់ Epidermis គ្រប់ ៥ ស្រទាប់ មានស្រទាប់ថ្លា Stratum lucidum ច្បាស់ និងគ្មានឫសរោមសោះឡើយ។ តើសំណាកនេះទំនងជាកាត់យកពីតំបន់ណា?", "hint": "ស្រទាប់ Stratum lucidum និងអវត្តមានឫសរោម គឺជាលក្ខណៈពិសេសរបស់ស្បែកក្រាស់ (Thick skin)។", "options": ["ស្បែកបាតដៃ បាតជើង ឬចុងម្រាមដៃជើង", "ស្បែកខ្នងដៃ ស្បែកកំភួនដៃ ឬស្បែកមុខ", "ស្បែកត្របកភ្នែក ស្បែកក ឬស្បែកពោះ", "ស្បែកក្បាល ស្បែកទ្រូង ឬស្បែកក្លៀក"], "correct": 0, "rationale": "ស្បែកក្រាស់ (Thick skin) មានគ្រប់ទាំង ៥ ស្រទាប់រួមទាំងស្រទាប់ថ្លា Stratum lucidum មាន Stratum corneum ក្រាស់ខ្លាំង និងគ្មានឫសរោមឡើយ ដោយវាស្ថិតនៅតែតំបន់ទទួលសម្ពាធ និងកកិតខ្លាំង គឺបាតដៃ បាតជើង និងចុងម្រាម (Palms, soles, digits)។ ចំណែក Thin skin គ្របដណ្តប់ផ្នែកផ្សេងទៀតនៃរាងកាយ គ្មាន Stratum lucidum តែមានរោម។"}, {"id": 5, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Corn vs Callus Pathophysiology", "svg_id": null, "question": "អ្នកជំងឺម្នាក់មកជួបគ្រូពេទ្យដោយសារឈឺចាប់ខ្លាំងពេលពាក់ស្បែកជើង។ ការពិនិត្យឃើញដុំស្បែកក្រាស់តូចរាងមូលនៅលើឆ្អឹងចន្លោះម្រាមជើង ដែលឈឺខ្លាំងពេលសង្កត់។ ហេតុអ្វីដុំនេះឈឺជាង Callus នៅបាតជើង?", "hint": "ប្រៀបធៀបរូបរាងរាងសាជី (Cone-shaped) នៃ Corn ជាមួយបន្ទះរាបស្មើនៃ Callus និងទិសដៅនៃចុងស្រួច (Apex) របស់វា។", "options": ["ចុងស្រួចរាងសាជីនៃ Corn លូតចាក់ជ្រៅចូលសង្កត់លើសរសៃប្រសាទ", "ផ្ទៃខាងលើនៃ Corn មានសរសៃឈាមរលាកបែកហូរឈាមច្រើនជាង Callus", "កោសិកានៅក្នុង Corn ជាកោសិកាមានជីវិតដែលបែកមែករីកធំមិនឈប់", "ស្រទាប់ Stratum lucidum លើម្រាមជើងរលាយបាត់បង្កការឆ្លងមេរោគ"], "correct": 0, "rationale": "ទាំង Callus និង Corn សុទ្ធតែកើតពីការកើនឡើងស្រទាប់ Stratum corneum ដោយសារកកិត ឬសម្ពាធ។ ប៉ុន្តែ Callus រាបធំលើតំបន់ទ្រទម្ងន់ ហើយជាទូទៅមិនឈឺទេ រីឯ Corn កើតលើឆ្អឹងលយចេញ (Non-weight-bearing) មានរាងសាជីដែលបាតនៅលើផ្ទៃ ហើយចុងស្រួច (Apex) ចាក់ជ្រៅចូលក្នុង Epidermis សង្កត់លើសរសៃប្រសាទ បង្កការឈឺចាប់ខ្លាំងពេលសង្កត់។"}, {"id": 6, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Melanosome Transfer & Skin Tone Genetics", "svg_id": "svg_melanin", "question": "បុរសពីរនាក់មានពណ៌ស្បែកខុសគ្នាខ្លាំង (សស្លេក និងខ្មៅស្រអែម) ប៉ុន្តែចំនួនកោសិកា Melanocytes របស់ពួកគេស្ទើរតែស្មើគ្នា។ តើកត្តាជីវសាស្ត្រណាពន្យល់ពីភាពខុសគ្នានៃពណ៌ស្បែក និងរបៀបចែកចាយជាតិពណ៌នេះ?", "hint": "នឹកដល់តួនាទី Melanosomes ប្រភេទជាតិពណ៌ Eumelanin/Pheomelanin និងវិធីដែល Keratinocytes ទទួលយកជាតិពណ៌ពី Melanocyte។", "options": ["ហ្សែនកំណត់បរិមាណ-ទំហំ Melanosomes រួច Keratinocyte លេបយកចុងដៃ Melanocyte", "ហ្សែនកំណត់កម្រាស់សរសៃឈាមក្នុង Dermis រួចកោសិកាឈាមក្រហមបញ្ចេញជាតិពណ៌ឱ្យស្បែក", "ហ្សែនកំណត់ចំនួនស្រទាប់ Stratum lucidum ហើយ Melanocyte បាញ់ជាតិពណ៌តាមបំពង់ញើស", "ហ្សែនកំណត់ការស្រូបយក Carotene ពីអាហារ រួចផ្ទុកទុកក្នុងដៃរបស់កោសិកា Langerhans"], "correct": 0, "rationale": "ភាពខុសគ្នានៃពណ៌ស្បែកត្រូវបានកំណត់ជាចម្បងដោយហ្សែន លើបរិមាណ និងប្រភេទ Melanin (Eumelanin ត្នោត/ខ្មៅ ធៀបនឹង Pheomelanin ក្រហម/លឿង) ព្រមទាំងទំហំ ចំនួន និងការរាយប៉ាយនៃ Melanosomes។ Melanocyte វេចខ្ចប់ Melanin ក្នុង Melanosomes តាម Golgi រួច Keratinocytes លេបយក (Phagocytize) ចុងដៃរបស់ Melanocyte ដើម្បីទទួលជាតិពណ៌។"}, {"id": 7, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Albinism Genetics vs Hormonal Pigmentation", "svg_id": null, "question": "កុមារម្នាក់មានស្បែកសស្លេក សក់ស និងប្រស្រីភ្នែកគ្មានជាតិពណ៌តាំងពីកំណើត ទោះបីឪពុកម្តាយទាំងពីរមានសម្បុរធម្មតាក៏ដោយ។ តើការវាយតម្លៃពន្ធុវិទ្យា និងហានិភ័យគ្លីនិកណាត្រឹមត្រូវបំផុត?", "hint": "ពិនិត្យមើលថា Albinism ជាហ្សែនលុប (Recessive) ឬលេច (Dominant) ហើយការគ្មាន Melanin បង្កើនហានិភ័យអ្វីក្រោមពន្លឺថ្ងៃ?", "options": ["ជាហ្សែនលុប Recessive ត្រូវការ Allele ពីរច្បាប់ ហើយងាយរងគ្រោះខ្លាំងពីកាំរស្មី UV", "ជាហ្សែនលេច Dominant ត្រូវការតែ Allele មួយច្បាប់ ហើយមានភាពធន់នឹងកាំរស្មី UV ខ្ពស់", "កើតពីកង្វះអ័រម៉ូន Estrogen និង MSH ពេលពពោះ ធ្វើឱ្យបាត់បង់ជាតិពណ៌ជាបណ្តោះអាសន្ន", "កើតពីកង្វះវីតាមីន A ក្នុងអាហារដែលធ្វើឱ្យស្បែកគ្មាន Carotene និងរលាកស្ងួតជាប្រចាំ"], "correct": 0, "rationale": "Albinism ជាលក្ខណៈពន្ធុលុប (Recessive genetic trait) ដែលតម្រូវឱ្យទទួលបាន Allele លុបពីរច្បាប់ (មួយពីឪពុក និងមួយពីម្តាយ) ទើបស្តែងចេញជាកង្វះ ឬអវត្តមាន Melanin (ស្បែកស សក់ស ភ្នែកគ្មានពណ៌)។ ដោយសារគ្មាន Melanin ស្រូបយកកាំរស្មី UV កុមារនេះមានហានិភ័យខ្ពស់បំផុតចំពោះការខូច DNA និងមហារីកស្បែក។"}, {"id": 8, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Carotenemia vs Jaundice & Vascular Signs", "svg_id": null, "question": "ស្ត្រីម្នាក់ដែលផឹកទឹកការ៉ុត និងបរិភោគល្ពៅច្រើនជារៀងរាល់ថ្ងៃ ស្រាប់តែមានស្បែកបាតដៃប្រែពណ៌លឿង ប៉ុន្តែមុខងារថ្លើម និងភ្នែកសធម្មតា។ តើយន្តការណាពន្យល់ពីពណ៌លឿងនេះបានត្រឹមត្រូវ?", "hint": "Carotene រលាយក្នុងខ្លាញ់ (Lipid-soluble) ដូច្នេះពេលលើស តើវាទៅកកកុញនៅស្រទាប់ណាខ្លះនៃស្បែក?", "options": ["Carotene រលាយក្នុងខ្លាញ់កកកុញក្នុង Stratum corneum និងកោសិកាខ្លាញ់ក្រោមស្បែក", "ជាតិពណ៌ទឹកប្រមាត់ Bilirubin កកកុញក្នុងឈាមដោយសារកោសិកាថ្លើមខូចខាតពីការរលាកស្រួច", "ការថយចុះអុកស៊ីសែនក្នុងឈាមធ្វើឱ្យសរសៃឈាមក្នុង Dermis បង្ហាញពណ៌លឿងច្បាស់លើបាតដៃ", "អ័រម៉ូន MSH កើនឡើងភ្លាមៗជំរុញឱ្យកោសិកា Melanocytes ផលិតជាតិ Pheomelanin លើសលប់"], "correct": 0, "rationale": "Carotene ជាជាតិពណ៌លឿងពីរុក្ខជាតិ (ការ៉ុត ពោត ល្ពៅ) ដែលរលាយក្នុងខ្លាញ់ (Lipid-soluble) និងជាប្រភពវីតាមីន A។ ពេលញ៉ាំច្រើនហួស វាកកកុញក្នុង Stratum corneum (ច្បាស់នៅបាតដៃដែលក្រាស់) និងកោសិកាខ្លាញ់នៃ Dermis និង Subcutaneous tissue បង្កពណ៌លឿងដែលនឹងបាត់ទៅវិញពេលកាត់បន្ថយការញ៉ាំ។"}, {"id": 9, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Optical Light Scattering (Blue Bruises & Blue Nevus)", "svg_id": null, "question": "អ្នកជំងឺម្នាក់មានប្រជ្រុយពណ៌ខៀវ (Blue nevus) និងស្នាមជាំពណ៌ខៀវស្វាយនៅជើង ទោះបីជាជាតិពណ៌ Melanin និងឈាមកកនៅខាងក្រោមមានពណ៌ខ្មៅ ឬក្រហមចាស់ក៏ដោយ។ តើបាតុភូតរូបវិទ្យាណាបង្កឱ្យឃើញពណ៌ខៀវ?", "hint": "គិតដល់មូលហេតុដែលមេឃមានពណ៌ខៀវ និងតួនាទីរបស់សរសៃ Collagen ក្នុង Dermis លើពន្លឺដែលចាំងត្រឡប់មកវិញ។", "options": ["ពន្លឺចាំងពីជាតិពណ៌ខ្មៅជ្រៅត្រូវបំបែកសាយ (Scattered) ដោយសរសៃ Collagen នៃ Dermis", "ជាតិពណ៌ Melanin បំប្លែងរូបមន្តគីមីទៅជាជាតិពណ៌ខៀវពេលវាស្ថិតនៅជ្រៅក្នុង Subcutaneous", "កោសិកា Keratinocytes នៅ Stratum corneum ស្រូបយកពន្លឺខៀវរួចបញ្ចេញពន្លឺក្រហមវិញ", "កង្វះអុកស៊ីសែនក្នុងសរសៃឈាមជិតប្រជ្រុយធ្វើឱ្យស្បែកជុំវិញនោះប្រែជា Cyanosis ភ្លាមៗ"], "correct": 0, "rationale": "ពេលជាតិពណ៌ងងឹត (ដូចជា Melanin ក្នុង Blue nevus ឬឈាមកកក្នុងស្នាមជាំ) ស្ថិតនៅជ្រៅក្នុង Dermis ឬ Subcutaneous tissue ពន្លឺដែលចាំងចេញពីវាត្រូវឆ្លងកាត់ និងបំបែកសាយ (Scattered) ដោយសរសៃ Collagen ក្នុង Dermis បង្កជាពណ៌ខៀវ (ដូចមេឃពណ៌ខៀវដែរ)។ កាន់តែជ្រៅ ពណ៌កាន់តែខៀវ។"}, {"id": 10, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Vascular Birthmarks Prognosis", "svg_id": null, "question": "ម្តាយម្នាក់បារម្ភខ្លាំងពីស្នាមក្រហមពីរប្រភេទលើទារកពីរនាក់៖ ទារក A មានដុំទន់ប៉ោងពណ៌ក្រហមភ្លឺដូចស្ត្របឺរី (Hemangioma) ឯទារក B មានស្នាមរាបស្មើពណ៌ក្រហមស្រអាប់ (Portwine stain)។ តើការប្រៀបធៀបការព្យាករណ៍ណាត្រឹមត្រូវ?", "hint": "ពិនិត្យភាគរយ និងអាយុដែល Strawberry birthmark បាត់ទៅវិញដោយឯកឯង ធៀបនឹង Portwine stain។", "options": ["ទារក B មានឱកាស ៧០% បាត់ឯកឯងត្រឹមអាយុ ៧ ឆ្នាំ រីឯដុំទារក A នៅជាប់ពេញមួយជីវិត", "ទារក A មានឱកាស ៧០% បាត់ឯកឯងត្រឹមអាយុ ៧ ឆ្នាំ រីឯស្នាមទារក B នៅជាប់ពេញមួយជីវិត", "ស្នាមទាំងពីរប្រភេទកើតពីកោសិកា Melanin លើស ហើយនឹងវិវត្តទៅជា Melanoma ពេលធំឡើង", "ស្នាមទាំងពីរប្រភេទសុទ្ធតែបាត់ទៅវិញដោយឯកឯងក្នុងរយៈពេល ៦ ខែក្រោយសម្រាលទាំងអស់"], "correct": 1, "rationale": "ទាំង Strawberry hemangioma និង Portwine stain សុទ្ធតែជាវិបត្តិពីកំណើតនៃសរសៃឈាម Capillaries ក្នុង Dermis។ ប៉ុន្តែ Strawberry birthmark (Hemangioma) ជាដុំទន់ប៉ោងក្រហមភ្លឺ-ស្វាយ ដែល ៧០% នៃអ្នកជំងឺនឹងបាត់ទៅវិញដោយឯកឯងត្រឹមអាយុ ៧ ឆ្នាំ ចំណែក Portwine stain រាបស្មើក្រហមស្រអាប់/ខៀវ ហើយនៅជាប់ពេញមួយជីវិត។"}, {"id": 11, "bloom": "Applying", "bloom_kh": "ការអនុវត្ត", "topic": "Cleavage Lines & Surgical Incision Planning", "svg_id": "svg_cleavage", "question": "គ្រូពេទ្យវះកាត់ត្រូវវះកាត់បើកស្បែកនៅតំបន់ទ្រូង ហើយចង់ឱ្យមុខរបួសឆាប់ជា មិនងាយឆ្លងមេរោគ និងបន្សល់ស្នាមសន្លាក់ (Scar) តិចបំផុត។ តើគ្រូពេទ្យគួរវះតាមទិសដៅណាធៀបនឹង Cleavage lines?", "hint": "Cleavage lines កើតពីទិសដៅនៃសរសៃ Collagen និង Elastic ក្នុង Reticular dermis។ តើវះស្រប ឬវះកាត់ទទឹងដែលធ្វើឱ្យមុខរបួសហើបចេញពីគ្នា?", "options": ["វះកាត់ទទឹង Cleavage lines ដើម្បីកាត់ផ្តាច់សរសៃ Collagen ឱ្យស្បែកធូរឆាប់ជា", "វះស្របតាម Cleavage lines ដើម្បីកុំឱ្យរបួសហើបចំហ និងកាត់បន្ថយស្នាមសន្លាក់", "វះជារាងជ្រុងកែងនឹង Dermal papillae ដើម្បីជៀសវាងការរហែកសរសៃឈាមក្នុង Epidermis", "វះបញ្ឆិតឆ្លងកាត់ Subcutaneous fat ដោយមិនចាំបាច់គិតពីទិសដៅសរសៃ Reticular dermis"], "correct": 1, "rationale": "ការរៀបចំទិសដៅនៃសរសៃ Collagen និង Elastic ក្នុង Reticular layer នៃ Dermis បង្កើតជា Cleavage lines (Tension lines)។ ការវះកាត់ «ស្របតាម» Cleavage lines ធ្វើឱ្យមាត់របួសផ្អឹបជិតគ្នា មិនសូវហើបចំហ (Less gapping) ឆាប់ជា មិនងាយឆ្លងមេរោគ និងបន្សល់ស្នាមសន្លាក់តិចជាងការវះកាត់ទទឹង។"}, {"id": 12, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Subcutaneous Tissue Structure & Regional Exception", "svg_id": null, "question": "ក្នុងការពិនិត្យជាលិកា Subcutaneous tissue (Hypodermis) គេឃើញថាផ្នែកភាគច្រើននៃរាងកាយសំបូរកោសិកាខ្លាញ់ (Adipose) សម្រាប់វាស់កម្រាស់ខ្លាញ់ តែតំបន់ត្របកភ្នែក និងលិង្គមានលក្ខណៈខុសគេ។ តើការវិភាគណាត្រឹមត្រូវ?", "hint": "តើ Hypodermis រាប់ចូលក្នុងប្រព័ន្ធ Integumentary ឬទេ? ហើយតើវាប្តូរទៅជាជាលិកាភ្ជាប់ប្រភេទណានៅត្របកភ្នែក និងលិង្គ?", "options": ["Hypodermis ជាស្រទាប់ជ្រៅនៃស្បែក ហើយត្របកភ្នែកនិងលិង្គជា Dense irregular tissue", "Hypodermis ផលិតកោសិកា Epidermis ហើយត្របកភ្នែកនិងលិង្គគ្មានសរសៃឈាមផ្គត់ផ្គង់ឡើយ", "Hypodermis មិនមែនជាស្បែកទេ ហើយត្របកភ្នែកនិងលិង្គជា Areolar connective tissue", "Hypodermis ជាផ្នែកនៃ Dermis ហើយត្របកភ្នែកនិងលិង្គផ្ទុកជាតិខ្លាញ់ក្រាស់ជាងពោះ"], "correct": 2, "rationale": "Subcutaneous tissue (Hypodermis) មិនមែនជាផ្នែកនៃស្បែក ឬប្រព័ន្ធ Integumentary ឡើយ តែវាភ្ជាប់ស្បែកទៅឆ្អឹង/សាច់ដុំ និងផ្គត់ផ្គង់សរសៃឈាម-ប្រសាទ។ ទោះជាវាជា Adipose tissue នៅតំបន់ភាគច្រើន (ផ្ទុកខ្លាញ់ប្រហែលពាក់កណ្តាលនៃរាងកាយសម្រាប់ថាមពល ការពារកម្តៅ និងទ្រនាប់) ប៉ុន្តែនៅតំបន់មានខ្លាញ់តិចដូចត្របកភ្នែក និងលិង្គ វាជា Areolar connective tissue។"}, {"id": 13, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Hair Follicle Role in Epidermal Regeneration", "svg_id": null, "question": "អ្នកជំងឺរលាកភ្លើងកម្រិតមធ្យមម្នាក់បានបាត់បង់ស្រទាប់ Epidermis និងស្រទាប់លើនៃ Dermis ទាំងស្រុងនៅលើដៃ ប៉ុន្តែស្បែកថ្មីនៅតែអាចដុះឡើងវិញបានដោយមិនចាំបាច់ផ្សាំស្បែក។ តើប្រភពកោសិកាថ្មីនោះមកពីណា?", "hint": "ពិនិត្យមើលថានៅផ្នែកជ្រៅនៃ Hair follicle ដែលមិនទាន់ខូច នៅសេសសល់ស្រទាប់កោសិកា Epidermis មួយណា?", "options": ["កោសិកា Adipocytes នៃស្រទាប់ Subcutaneous tissue ដែលឡើងមកបំប្លែងជាស្បែកថ្មី", "កោសិកា Stratum basale នៃ Epithelial root sheath ដែលនៅជ្រៅក្នុង Hair follicle", "កោសិកា Medulla និង Cortex នៅក្នុងសរសៃរោមដែលបំបែកខ្លួនបង្កើតជា Epidermis", "កោសិកាសាច់ដុំរលោង Arrector pili ដែលបម្លែងខ្លួនទៅជា Stratified squamous cells"], "correct": 1, "rationale": "ឫសរោម (Hair follicle) ជាបំពង់លិបចូលនៃ Epidermis ទៅក្នុង Dermis។ នៅផ្នែកជ្រៅនៃ Epithelial root sheath មានសេសសល់ស្រទាប់ Stratum basale (ដែលមាន Stem cells)។ ដូច្នេះពេល Epidermis និង Dermis ស្រទាប់លើខូចខាត Stratum basale ក្នុងផ្នែកមិនខូចនៃ Hair follicle អាចបង្កើតជា Epithelium ថ្មីឡើងវិញបាន។"}, {"id": 14, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Hair Growth Cycle & Pattern Baldness", "svg_id": null, "question": "បុរសអាយុ ៣៥ ឆ្នាំម្នាក់សង្កេតឃើញសក់ក្បាលរបស់គាត់ជ្រុះស្តើងបន្តិចម្តងៗក្លាយជាទំពែក (Pattern baldness) ខណៈរោមភ្នែកមិនដែលដុះវែងដូចសក់ក្បាលឡើយ។ តើការវិភាគយន្តការទាំងពីរណាត្រឹមត្រូវ?", "hint": "ប្រៀបធៀបរយៈពេលវគ្គ Anagen របស់សក់ក្បាលនឹងរោមភ្នែក និងអ្វីដែលកើតឡើងចំពោះឫសរោមក្នុង Pattern baldness។", "options": ["រោមភ្នែកមានវគ្គ Anagen វែង (៣ ឆ្នាំ) រីឯទំពែកបណ្តាលឱ្យឫសសក់បង្កើត Terminal hair លើស", "រោមភ្នែកគ្មានវគ្គ Telogen ទេ រីឯទំពែកកើតពីការជ្រុះសក់ ១០០ សរសៃក្នុងមួយថ្ងៃជាធម្មតា", "រោមភ្នែកមានវគ្គ Anagen ខ្លី (៣០ ថ្ងៃ) រីឯទំពែកធ្វើឱ្យឫសសក់ផលិតត្រឹម Vellus hair", "រោមភ្នែកខ្វះសរសៃឈាមក្នុង Papilla រីឯទំពែកកើតតែលើបុរសដោយសារកង្វះអ័រម៉ូន Testosterone"], "correct": 2, "rationale": "រយៈពេលលូតលាស់ (Anagen) កំណត់ប្រវែងរោម៖ រោមភ្នែកលូតលាស់ប្រហែល ៣០ ថ្ងៃ (សម្រាក ១០៥ ថ្ងៃ) ខណៈសក់ក្បាលលូតលាស់ ២–៧ ឆ្នាំ (ប្រហែល ៣ ឆ្នាំ ហើយ ៨៥–៩០% ស្ថិតក្នុងវគ្គ Anagen)។ ក្នុង Pattern baldness (ពាក់ព័ន្ធហ្សែន និង Testosterone) ឫសសក់បាត់បង់ ហើយឫសដែលសល់ត្រឡប់ទៅផលិត Vellus hair ខ្លីថ្លាមើលស្ទើរមិនឃើញ។"}, {"id": 15, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Hair Shaft Structure, Keratin Types & Sensation", "svg_id": null, "question": "នៅពេលកាត់សក់ យើងមិនមានអារម្មណ៍ឈឺចាប់ឡើយ ប៉ុន្តែគ្រាន់តែមានសត្វល្អិតប៉ះស្រាលៗលើរោមដៃ យើងដឹងភ្លាមៗ។ តើការវាយតម្លៃរចនាសម្ព័ន្ធសរសៃរោម និងប្រព័ន្ធវិញ្ញាណណាត្រឹមត្រូវ?", "hint": "សរសៃរោមផ្ទាល់ជាកោសិកាងាប់គ្មានសរសៃប្រសាទទេ ប៉ុន្តែតើឧបករណ៍ទទួលញាណស្ថិតនៅកន្លែងណា? ហើយស្រទាប់ណាមាន Hard keratin?", "options": ["សរសៃរោមមានសរសៃប្រសាទនៅតែក្នុង Medulla ប៉ុន្តែស្រទាប់ Cuticle រឹងការពារមិនឱ្យឈឺ", "សរសៃរោមផលិតពី Soft keratin ទាំងស្រុងដែលមិនអាចបញ្ជូនសញ្ញាឈឺចាប់ទៅខួរក្បាលបាន", "សរសៃរោមដឹងការប៉ះដោយសារសាច់ដុំ Arrector pili កន្ត្រាក់បញ្ជូនសញ្ញាទៅ Hair bulb", "សរសៃរោមជាកោសិកាងាប់គ្មានប្រសាទ តែចលនារោមភ្ញោចរ៉េសិបទ័រជុំវិញ Hair follicle"], "correct": 3, "rationale": "សរសៃរោម (Shaft និង Root) ផ្សំពីកោសិកា Keratinized ងាប់ ៣ ស្រទាប់ (Medulla ជា Soft keratin, Cortex និង Cuticle ជា Hard keratin) ដោយគ្មានសរសៃប្រសាទក្នុងសរសៃរោមផ្ទាល់ទេ ទើបកាត់មិនឈឺ។ ប៉ុន្តែចលនានៃរោមត្រូវបានដឹងភ្លាមៗដោយសារ Sensory receptors ដែលរុំព័ទ្ធជុំវិញ Hair follicle។"}, {"id": 16, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Eccrine Sweat Glands & Polygraph Mechanism", "svg_id": "svg_glands", "question": "ក្នុងការសាកសួរដោយប្រើម៉ាស៊ីនចាប់កុហក (Polygraph) ពេលជនសង្ស័យភ័យតានតឹង អេឡិចត្រូតលើម្រាមដៃចាប់បានការធ្លាក់ចុះនៃរេស៊ីស្តង់អគ្គិសនីស្បែកភ្លាមៗ។ តើក្រពេញ និងរបៀបបញ្ចេញណាបង្កបាតុភូតនេះ?", "hint": "ក្រពេញញើសណាសំបូរនៅបាតដៃបាតជើង បញ្ចេញទឹកលាយអំបិល (ចម្លងអគ្គិសនី) ដោយមិនបំផ្លាញកោសិកា?", "options": ["Apocrine glands បញ្ចេញសារធាតុសរីរាង្គខាប់ចូលឫសរោមលើបាតដៃ បន្ថយរេស៊ីស្តង់ស្បែក", "Eccrine glands បញ្ចេញទឹកអំបិលតាម Exocytosis (Merocrine) បង្កើនការចម្លងអគ្គិសនី", "Sebaceous glands បំបែកកោសិកាទាំងមូលបញ្ចេញ Sebum ខ្លាញ់ដែលចម្លងចរន្តអគ្គិសនីខ្ពស់", "Ceruminous glands បញ្ចេញសារធាតុអំបិលតាមរន្ធញើសបាតដៃពេលសម្ពាធឈាមកើនឡើងភ្លាមៗ"], "correct": 1, "rationale": "Eccrine (Merocrine) sweat glands មានច្រើនបំផុតនៅបាតដៃ និងបាតជើង បើកត្រង់ចេញលើផ្ទៃស្បែកតាម Sweat pores និងបញ្ចេញញើស (ទឹក និងអំបិល) តាម Exocytosis ដោយមិនបំផ្លាញកោសិកា។ ពេលតានតឹងអារម្មណ៍ (Emotional stress) ញើសអំបិលតិចតួចក៏អាចចម្លងអគ្គិសនី និងបន្ថយ Electric resistance នៃស្បែកបានដែរ។"}, {"id": 17, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Apocrine Sweat Glands & Body Odor", "svg_id": null, "question": "ក្មេងជំទង់អាយុ ១៤ ឆ្នាំម្នាក់ចាប់ផ្តើមមានក្លិនខ្លួនខ្លាំងនៅតំបន់ក្លៀក ដែលមិនធ្លាប់មានកាលពីនៅក្មេងតូច។ តើការវិភាគសរីរវិទ្យាណាពន្យល់ពីប្រភព និងយន្តការកើតក្លិននេះបានត្រឹមត្រូវ?", "hint": "តើ Apocrine glands សកម្មនៅពេលណា? ហើយតើសារធាតុដែលវាបញ្ចេញមានក្លិនស្រាប់ ឬត្រូវឆ្លងកាត់អ្វីទៀត?", "options": ["អ័រម៉ូនភេទដាស់ Eccrine glands ឱ្យបញ្ចេញទឹកអំបិលដែលមានក្លិនស្អុយស្រាប់តាំងពីចេញមក", "ក្រពេញ Sebaceous នៅក្លៀកបញ្ឈប់ការផលិត Sebum ធ្វើឱ្យស្បែកស្ងួតប្រេះបង្កក្លិនខ្លួន", "អ័រម៉ូនភេទដាស់ Apocrine glands បញ្ចេញជាតិគ្មានក្លិន រួចបាក់តេរីបំបែកបង្កក្លិន", "ក្រពេញ Apocrine បើកចេញលើផ្ទៃស្បែកផ្ទាល់រួចបញ្ចេញអាស៊ីតអ៊ុយរិកបង្កក្លិនភ្លាមៗ"], "correct": 2, "rationale": "Apocrine sweat glands ស្ថិតនៅតែតំបន់ក្លៀក (Axillae) និងប្រដាប់ភេទ បើកចូលក្នុង Hair follicles និងចាប់ផ្តើមសកម្មនៅវ័យពេញវ័យ (Puberty) ក្រោមឥទ្ធិពលអ័រម៉ូនភេទ។ សារធាតុសរីរាង្គខាប់ដែលវាបញ្ចេញគឺគ្មានក្លិនទេពេលចេញដំបូង ប៉ុន្តែត្រូវបានបាក់តេរីលើស្បែកបំបែកយ៉ាងលឿនបង្កជាក្លិនខ្លួន (Body odor)។"}, {"id": 18, "bloom": "Applying", "bloom_kh": "ការអនុវត្ត", "topic": "Sebaceous & Modified Skin Glands Classification", "svg_id": null, "question": "និស្សិតម្នាក់កំពុងរៀបចំតារាងប្រៀបធៀបក្រពេញស្បែក និងក្រពេញបំប្លែង (Modified glands) តាមស្លាយមេរៀន។ តើការផ្គូផ្គងមួយណាដែលត្រឹមត្រូវទាំងប្រភពបំប្លែង និងមុខងារបញ្ចេញ?", "hint": "ពិនិត្យចំណុចសំខាន់ក្នុងស្លាយ៖ Ceruminous glands ជាបំប្លែងពីអ្វី? Mammary glands ជាបំប្លែងពីអ្វី? Sebaceous បញ្ចេញចូលទីណា?", "options": ["Ceruminous ជា Modified apocrine ផលិតអាចម៍ត្រចៀក; Mammary ជា Modified eccrine ផលិតទឹកដោះ", "Sebaceous ជា Modified eccrine បើកត្រង់លើស្បែក; Mammary ជា Modified sebaceous ផលិតទឹកដោះ", "Sebaceous បញ្ចេញទឹកអំបិលត្រជាក់ខ្លួន; Ceruminous ជា Modified sebaceous ការពារស្បែកក្បាល", "Ceruminous ជា Modified eccrine ផលិតអាចម៍ត្រចៀក; Mammary ជា Modified apocrine ផលិតទឹកដោះ"], "correct": 3, "rationale": "យោងតាមស្លាយមេរៀន Dr. Prom Phanit៖ Ceruminous glands ជា Modified eccrine sweat glands ដែលផលិតអាចម៍ត្រចៀក (Cerumen) ចំណែក Mammary glands ជា Modified apocrine sweat glands នៅក្នុងសុដន់ដែលផលិតទឹកដោះ។ រីឯ Sebaceous glands បើកចូលឫសរោម ផលិត Sebum ខ្លាញ់ជួយរំអិល និងការពារបាក់តេរីខ្លះៗ។"}, {"id": 19, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Nail Anatomy, Matrix Injury & Growth Kinetics", "svg_id": null, "question": "ជាងឈើម្នាក់ត្រូវញញួរវាយចំគល់ម្រាមដៃយ៉ាងធ្ងន់ធ្ងរ បណ្តាលឱ្យខូចខាត Nail matrix ក្រោមស្បែកទាំងស្រុង ចំណែកអ្នកជំងឺម្នាក់ទៀតរបូតតែ Nail body ខាងមុខ។ តើការព្យាករណ៍ការដុះក្រចកណាត្រឹមត្រូវ?", "hint": "តើផ្នែកណាជាអ្នកផលិតក្រចកភាគច្រើន? ហើយតើក្រចកមានវគ្គសម្រាកដូចសក់ឬទេ?", "options": ["ជាងឈើនឹងដុះក្រចកធម្មតាពី Cuticle ឯអ្នកទីពីរត្រូវរង់ចាំវគ្គ Telogen ចប់ទើបដុះវិញ", "ជាងឈើនឹងខូចទ្រង់ទ្រាយឬឈប់ដុះក្រចក ឯអ្នកទីពីរដុះជាបន្តបន្ទាប់គ្មានវគ្គសម្រាក", "អ្នកទាំងពីរនឹងឈប់ដុះក្រចកជារៀងរហូត ព្រោះ Nail body ជាប្រភពបំបែកកោសិកាក្រចក", "ជាងឈើនឹងដុះក្រចកលឿនជាងមុនពី Nail bed ព្រោះ Lunula បង្កើនល្បឿនលូតលាស់ទ្វេដង"], "correct": 1, "rationale": "Nail matrix ក្រាស់ជាង Nail bed ហើយជាកន្លែងមាន Stratum basale សម្រាប់ផលិតកោសិកាក្រចកភាគច្រើន (ផ្នែកតូចដែលមើលឃើញជា Lunula)។ ដូច្នេះការខូចខាត Nail matrix ធ្ងន់ធ្ងរធ្វើឱ្យក្រចកខូចទ្រង់ទ្រាយ ឬលែងដុះ។ ផ្ទុយទៅវិញ បើរបូតតែ Nail body (កោសិកាងាប់ Hard keratin) ក្រចកនឹងដុះជាបន្តបន្ទាប់ (០.៥–១.២ mm/ថ្ងៃ) ដោយគ្មានវគ្គសម្រាកដូចសក់ឡើយ។"}, {"id": 20, "bloom": "Applying", "bloom_kh": "ការអនុវត្ត", "topic": "Thermoregulation: Vasodilation vs Vasoconstriction", "svg_id": "svg_thermo", "question": "អត្តពលិកម្នាក់រត់ម៉ារ៉ាតុងក្រោមថ្ងៃក្តៅខ្លាំង (សីតុណ្ហភាពខ្លួនឡើងខ្ពស់) រួចក្រោយមកផ្លាស់ទៅនៅក្នុងបន្ទប់ត្រជាក់ខ្លាំង។ តើការឆ្លើយតបរបស់សរសៃឈាមក្នុង Dermis និងក្រពេញញើសប្រែប្រួលយ៉ាងណា?", "hint": "ពេលក្តៅត្រូវបញ្ចេញកម្តៅ (ពង្រីកសរសៃឈាម + បែកញើសហួត); ពេលត្រជាក់ត្រូវរក្សាកម្តៅ (រួមតូចសរសៃឈាម)។", "options": ["ពេលក្តៅ៖ Arterioles រួមតូចបញ្ឈប់ឈាមទៅស្បែក; ពេលត្រជាក់៖ រីកធំបញ្ចេញកម្តៅមកក្រៅ", "ពេលក្តៅ៖ Apocrine បែកញើសត្រជាក់ខ្លួន; ពេលត្រជាក់៖ សរសៃឈាម Epidermis រួមតូចភ្លាម", "ពេលក្តៅ៖ Arterioles រីកធំ (Vasodilation) និងញើសហួត; ពេលត្រជាក់៖ រួមតូចរក្សាកម្តៅ", "ពេលក្តៅ៖ ញើសកកលើស្បែករារាំងកម្តៅចូល; ពេលត្រជាក់៖ សាច់ដុំ Dermis បង្កើនឈាមលើស្បែក"], "correct": 2, "rationale": "ដើម្បីរក្សាលំនឹងកម្តៅ (Homeostasis)៖ ពេលសីតុណ្ហភាពកើនឡើង សរសៃឈាមតូចៗក្នុង Dermis រីកធំ (Vasodilation) នាំឈាមក្តៅមកជិត Epidermis បង្កើនការបាត់បង់កម្តៅ គួបផ្សំនឹងការហួតញើសពី Eccrine glands។ ពេលរាងកាយត្រជាក់ សរសៃឈាម Dermis រួមតូច (Vasoconstriction) កាត់បន្ថយលំហូរឈាមមកផ្ទៃស្បែកដើម្បីសន្សំកម្តៅ។"}, {"id": 21, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Vitamin D Synthesis Cascade & Organ Failure", "svg_id": null, "question": "អ្នកជំងឺខ្សោយតម្រងនោមរ៉ាំរ៉ៃម្នាក់តែងតែហាលថ្ងៃពេលព្រឹកជាប្រចាំ ប៉ុន្តែនៅតែជួបបញ្ហាខ្វះកាល់ស្យូម និងឆ្អឹងខ្សោយ។ តើជំហានណានៃការសំយោគវីតាមីន D ត្រូវបានរាំងស្ទះ?", "hint": "តាមដានលំដាប់សរីរាង្គទាំង ៣៖ ស្បែក (7-dehydrocholesterol -> Cholecalciferol) -> ថ្លើម -> តម្រងនោម (Active Calcitriol)។", "options": ["ស្បែកមិនអាចបំប្លែង 7-dehydrocholesterol ក្រោមកាំរស្មី UV ទៅជា Cholecalciferol", "ថ្លើមមិនអាចបញ្ចេញទឹកប្រមាត់មកបំបែកវីតាមីន D នៅលើស្រទាប់ Stratum corneum បានទេ", "ក្រពេញញើសបញ្ចេញកាល់ស្យូម និងផូស្វាតចោលអស់មុនពេលវីតាមីន D ធ្វើដំណើរទៅដល់ឆ្អឹង", "តម្រងនោមមិនអាចបំប្លែងសារធាតុដើមជា Calcitriol សកម្ម ទើបពោះវៀនស្រូប Ca2+ មិនបាន"], "correct": 3, "rationale": "ការផលិតវីតាមីន D ចាប់ផ្តើមពី UV បំប្លែង 7-dehydrocholesterol ក្នុងស្បែកជា Cholecalciferol រួចដឹកតាមឈាមទៅថ្លើមដើម្បីកែសម្រួល និងចុងក្រោយទៅ «តម្រងនោម» ដើម្បីបំប្លែងជា Active vitamin D (Calcitriol)។ ពេលខ្សោយតម្រងនោម ខ្វះ Calcitriol ធ្វើឱ្យពោះវៀនស្រូប Calcium និង Phosphate មិនបានល្អ ប៉ះពាល់ដល់ឆ្អឹង និងសាច់ដុំ។"}, {"id": 22, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Integumentary System as a Diagnostic Aid", "svg_id": null, "question": "ពេលពិនិត្យអ្នកជំងឺពីរនាក់ គ្រូពេទ្យឃើញអ្នកជំងឺ X មានក្រចកផតចុះដូចស្លាបព្រា (Spoon-shaped nails) ឯអ្នកជំងឺ Y មានស្បែកគ្រើមដូចក្រដាសខាត់ (Sandpaper texture)។ តើការវាយតម្លៃរោគវិនិច្ឆ័យណាត្រឹមត្រូវ?", "hint": "ភ្ជាប់សញ្ញាលើស្បែក និងក្រចកទៅនឹងកង្វះសារធាតុចិញ្ចឹមជាក់លាក់ (ដែក ធៀបនឹង វីតាមីន A) និងដែនកំណត់នៃការវិភាគសក់។", "options": ["អ្នកជំងឺ X ខ្វះវីតាមីន A បំផ្លាញ Nail matrix ឯអ្នកជំងឺ Y ខ្វះជាតិដែកធ្វើឱ្យស្បែកស្ងួត", "អ្នកជំងឺ X ខ្វះជាតិដែក (Anemia) ឯអ្នកជំងឺ Y ខ្វះវីតាមីន A បណ្តាលឱ្យផលិត Keratin លើស", "អ្នកជំងឺ X ពុលសារធាតុសំណ (Lead poisoning) ឯអ្នកជំងឺ Y មានជំងឺរលាកថ្លើមឡើងពណ៌លឿង", "អ្នកជំងឺទាំងពីរគួរធ្វើតេស្តសក់ជាមូលដ្ឋាន ព្រោះវាជាតេស្តទុកចិត្តសម្រាប់អាហារូបត្ថម្ភ"], "correct": 1, "rationale": "ប្រព័ន្ធ Integumentary ជាជំនួយរោគវិនិច្ឆ័យដ៏ល្អ៖ កង្វះជាតិដែក (Iron deficiency anemia) ធ្វើឱ្យក្រចករាប ឬផតដូចស្លាបព្រា (Spoon-shaped) ចំណែកកង្វះវីតាមីន A ធ្វើឱ្យស្បែកផលិត Keratin លើសក្លាយជាគ្រើមដូចក្រដាសខាត់ (Sandpaper)។ ចំណាំ៖ តេស្តសក់មានប្រយោជន៍សម្រាប់រកជាតិពុលដូច Lead poisoning តែមិនគួរឱ្យទុកចិត្តសម្រាប់វាយតម្លៃអាហារូបត្ថម្ភទូទៅទេ។"}, {"id": 23, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Basal Cell vs Squamous Cell Carcinoma & Actinic Keratosis", "svg_id": null, "question": "កសិករអាយុ ៦២ ឆ្នាំម្នាក់មានដំបៅក្រហមស្រកាដូចឬសនៅលើខ្នងដៃ ដែលវិវត្តចេញពីដុំស្រកាស្ងួតតូចមួយ (Actinic keratosis) ហើយលទ្ធផល Biopsy បង្ហាញកោសិកាមហារីកចេញពី Stratum spinosum។ តើនេះជាជំងឺអ្វី?", "hint": "ពិនិត្យស្រទាប់ដើមកំណើត (Stratum spinosum) និងការវិវត្ត ២%–៥% ពី Actinic keratosis។", "options": ["Basal cell carcinoma ដែលមានដុំភ្លឺរលោងដូចគុជខ្យងចេញពីស្រទាប់ Stratum basale", "Malignant melanoma ដែលកើតពី Melanocytes និងបង្កការស្លាប់ជាង ៧៧% នៃមហារីកស្បែក", "Squamous cell carcinoma ដែលភាគច្រើនព្យាបាលជាដោយការវះកាត់ ឬបំផ្លាញដុំសាច់", "Congenital hemangioma ដែលកើតពីការរីកធំនៃសរសៃឈាមតូចៗក្រោមកាំរស្មី UV ខ្លាំង"], "correct": 2, "rationale": "Actinic keratosis (ដុំស្រកាស្ងួតតូច) មានអត្រា ២%–៥% អាចវិវត្តទៅជា Squamous cell carcinoma ដែលកើតចេញពីកោសិកានៅ Stratum spinosum និងមានរាងដូចឬស ស្រកាក្រហម ឬដំបៅផតកណ្តាល។ ផ្ទុយពី Melanoma ការវះកាត់ ឬបំផ្លាញដុំសាច់អាចព្យាបាលជាភាគច្រើននៃ BCC និង SCC។"}, {"id": 24, "bloom": "Evaluating", "bloom_kh": "ការវាយតម្លៃ", "topic": "Melanoma ABCDE Triage & UVA/UVB Penetration", "svg_id": "svg_uv_cancer", "question": "អ្នកជំងឺម្នាក់មានប្រជ្រុយចាស់នៅកញ្ចឹងកដែលថ្មីៗនេះរីកធំដល់ ៨ mm គែមឆែកមិនស្មើ និងមានពណ៌ត្នោតលាយខ្មៅ-ផ្កាឈូក។ តើការវាយតម្លៃគ្លីនិក និងវិធានការការពារកាំរស្មី UV ណាត្រឹមត្រូវបំផុត?", "hint": "ប្រើច្បាប់ ABCDE (A=Asymmetry, B=Border, C=Color, D>6mm, E=Evolving) និងតួនាទី UVA (ជ្រៅដល់ Dermis) vs UVB (រលាកថ្ងៃ/មហារីក)។", "options": ["ជាប្រជ្រុយធម្មតាព្រោះទំហំទើប ៨ mm គ្រាន់តែលាបក្រែមការពារតែកាំរស្មី UVC ជាការស្រេច", "ជា Actinic keratosis បង្កដោយកាំរស្មី UVA តែមួយមុខដែលមិនចូលដល់ស្រទាប់ Dermis ឡើយ", "ជា Basal cell carcinoma មិនគ្រោះថ្នាក់ដល់ជីវិតទេ ទោះទុករាលដាលឆ្លង Epidermis ក៏ដោយ", "សង្ស័យ Melanoma តាមច្បាប់ ABCDE ត្រូវព្យាបាលទាន់ពេល និងប្រើ Broad-spectrum SPF 15+"], "correct": 3, "rationale": "ប្រជ្រុយនេះបំពានច្បាប់ ABCDE (គែមមិនស្មើ ពណ៌ចម្រុះ អង្កត់ផ្ចិត >6 mm និងកំពុងប្រែប្រួល) ដែលជាសញ្ញាអាសន្ននៃ Melanoma (កើត ៤០% លើប្រជ្រុយចាស់ និងបង្ក >៧៧% នៃការស្លាប់ដោយមហារីកស្បែក)។ ការព្យាបាលទាន់ពេលនៅត្រឹម Epidermis មុន Metastasis ស្ទើរតែជា ១០០%។ ការការពារត្រូវប្រើ Broad-spectrum sunscreen (SPF >= 15) ទប់ទាំង UVB (290–320 nm: រលាកថ្ងៃ/BCC/SCC/Melanoma) និង UVA (320–400 nm: ជ្រៅដល់ Dermis បង្កជ្រីវជ្រួញ/Melanoma)។"}, {"id": 25, "bloom": "Analyzing", "bloom_kh": "ការវិភាគ", "topic": "Integrated Effects of Aging on the Integumentary System", "svg_id": null, "question": "លោកតាអាយុ ៧៨ ឆ្នាំម្នាក់ងាយឈឺដោយសារអាកាសធាតុក្តៅខ្លាំង ស្បែកស្ងួតយារជ្រីវជ្រួញ ឆាប់រហែក និងមានស្នាមអុជត្នោត (Age spots) លើមុខ។ តើយន្តការជរាភាពណាពន្យល់ពីរោគសញ្ញាទាំងនេះបានត្រឹមត្រូវ?", "hint": "ភ្ជាប់ការថយចុះ Collagen/Elastic/Fat/Sweat/Blood flow/Sebum និងភាពខុសគ្នារវាង Age spots (ចំនួន Melanocytes កើន) នឹង Freckles (ផលិត Melanin កើន)។", "options": ["កើន Collagen/Fat (ជ្រួញ) ក្រពេញញើសសកម្មខ្លាំង (ខ្សោះទឹក) និង Freckles បង្កើន Melanocytes", "ថយ Elastic/Fat (ជ្រួញ) ញើស/ឈាម (ពិបាកទប់កម្តៅ) Sebum (ស្ងួត) និងកើន Melanocytes (Age spots)", "ស្រទាប់ Epidermis ឡើងក្រាស់ខ្លាំងធ្វើឱ្យស្បែករឹងប្រេះ ហើយលំហូរឈាម Dermis កើនឡើងទ្វេដង", "សក់ប្រែសដោយសារ Melanin កើនលើសលប់ ឯ Age spots កើតពីការបង្កើនផលិត Melanin ដូច Freckles"], "correct": 1, "rationale": "នៅពេលចាស់ជរា៖ Epidermis ស្តើង និង Collagen ថយចុះ (ងាយរហែក/ឆ្លងមេរោគ/ជាយឺត); Elastic fibers និង Subcutaneous fat ថយចុះ (យារជ្រីវជ្រួញ); ក្រពេញញើស និងលំហូរឈាម Dermis ថយចុះ (ពិបាករក្សាកម្តៅខ្លួន); Sebaceous ថយចុះ (ស្បែកស្ងួត)។ ពិសេស Age spots កើតពីការកើន «ចំនួន Melanocytes» នៅតំបន់ខ្លះ ខុសពី Freckles ដែលកើតពីការកើន «ការផលិត Melanin»។"}];
+
+let activeQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answeredCount = 0;
+let timeLeft = 60;
+let timerInterval = null;
+let hasAnswered = false;
+let userRecords = [];
+
+function fisherYatesShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz() {
+  clearInterval(timerInterval);
+  activeQuestions = fisherYatesShuffle(QUESTION_BANK).map(q => {
+    const indexedOpts = q.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === q.correct
+    }));
+    const shuffledOpts = fisherYatesShuffle(indexedOpts);
+    return {
+      ...q,
+      shuffledOptions: shuffledOpts,
+      correctIdx: shuffledOpts.findIndex(o => o.isCorrect)
+    };
+  });
+
+  currentIndex = 0;
+  score = 0;
+  answeredCount = 0;
+  userRecords = [];
+
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('summaryScreen').classList.remove('show');
+  document.getElementById('timerBadge').style.display = 'inline-flex';
+  loadQuestion();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 60;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      if (!hasAnswered) {
+        handleAnswer(-1);
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const badge = document.getElementById('timerBadge');
+  document.getElementById('timerText').textContent = timeLeft + 's';
+  if (timeLeft <= 10) {
+    badge.classList.add('urgent');
+  } else {
+    badge.classList.remove('urgent');
+  }
+}
+
+function loadQuestion() {
+  hasAnswered = false;
+  const q = activeQuestions[currentIndex];
+  const total = activeQuestions.length;
+
+  document.getElementById('questionCounter').textContent = `សំណួរទី ${currentIndex + 1} / ${total}`;
+  document.getElementById('liveScore').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('liveScoreHeader').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('progressFill').style.width = `${(currentIndex / total) * 100}%`;
+
+  document.getElementById('bloomBadge').textContent = `[${q.bloom} / ${q.bloom_kh}]`;
+  document.getElementById('topicTag').textContent = q.topic;
+  document.getElementById('questionTitle').textContent = `${currentIndex + 1}. [${q.bloom} / ${q.bloom_kh}] ${q.question}`;
+
+  const diagEl = document.getElementById('diagramContainer');
+  if (q.svg_id && SVG_BANK[q.svg_id]) {
+    diagEl.innerHTML = SVG_BANK[q.svg_id];
+    diagEl.classList.add('visible');
+  } else {
+    diagEl.innerHTML = '';
+    diagEl.classList.remove('visible');
+  }
+
+  const hintContent = document.getElementById('hintContent');
+  hintContent.textContent = q.hint;
+  hintContent.classList.remove('show');
+  document.getElementById('hintToggleBtn').textContent = '💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)';
+
+  const fbBox = document.getElementById('feedbackBox');
+  fbBox.classList.remove('show');
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentIndex === total - 1 ? 'មើលលទ្ធផលសរុប →' : 'សំណួរបន្ទាប់ →';
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.shuffledOptions.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+    btn.onclick = () => handleAnswer(idx);
+    grid.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function toggleHint() {
+  const el = document.getElementById('hintContent');
+  const btn = document.getElementById('hintToggleBtn');
+  const showing = el.classList.toggle('show');
+  btn.textContent = showing ? '🙈 លាក់តម្រុយគ្លីនិក (Hide Hint)' : '💡 បង្ហាញតម្រុយគ្លីនិក (Show Hint)';
+}
+
+function handleAnswer(selectedIdx) {
+  if (hasAnswered) return;
+  hasAnswered = true;
+  clearInterval(timerInterval);
+
+  const q = activeQuestions[currentIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  const isCorrect = selectedIdx === q.correctIdx;
+
+  answeredCount++;
+  if (isCorrect) score++;
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.correctIdx) btn.classList.add('correct');
+    if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  const statusEl = document.getElementById('feedbackStatus');
+  if (selectedIdx === -1) {
+    statusEl.innerHTML = '<span style="color:var(--warn-text);">⏱️ អស់ម៉ោង (60 វិនាទី)! ចម្លើយត្រឹមត្រូវត្រូវបានបង្ហាញពណ៌បៃតង។</span>';
+  } else if (isCorrect) {
+    statusEl.innerHTML = '<span style="color:var(--success-text);">✅ ត្រឹមត្រូវ! ការវិភាគគ្លីនិក និងកាយវិភាគដ៏ល្អ។</span>';
+  } else {
+    statusEl.innerHTML = '<span style="color:var(--danger-text);">❌ មិនទាន់ត្រឹមត្រូវទេ។ សូមអានការពន្យល់លម្អិតខាងក្រោម៖</span>';
+  }
+
+  document.getElementById('feedbackText').textContent = q.rationale;
+  document.getElementById('feedbackBox').classList.add('show');
+  document.getElementById('liveScore').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('liveScoreHeader').textContent = `ពិន្ទុ: ${score} / ${answeredCount}`;
+  document.getElementById('nextBtn').disabled = false;
+
+  userRecords.push({
+    number: currentIndex + 1,
+    bloom: q.bloom,
+    bloom_kh: q.bloom_kh,
+    topic: q.topic,
+    question: q.question,
+    chosenText: selectedIdx === -1 ? 'អស់ម៉ោង (មិនបានជ្រើសរើស)' : q.shuffledOptions[selectedIdx].text,
+    correctText: q.shuffledOptions[q.correctIdx].text,
+    isCorrect,
+    rationale: q.rationale
+  });
+}
+
+function nextQuestion() {
+  if (currentIndex < activeQuestions.length - 1) {
+    currentIndex++;
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showSummary();
+  }
+}
+
+function showSummary() {
+  clearInterval(timerInterval);
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('timerBadge').style.display = 'none';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('summaryScreen').classList.add('show');
+
+  const total = activeQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('finalScoreBig').textContent = `${score} / ${total} (${pct}%)`;
+
+  let remark = '';
+  if (pct >= 85) remark = '🌟 ល្អប្រសើរណាស់! អ្នកមានសមត្ថភាពវិភាគ និងវាយតម្លៃកម្រិតខ្ពស់លើមេរៀន Integumentary System។';
+  else if (pct >= 65) remark = '👍 ល្អ! អ្នកជាប់កម្រិតស្តង់ដារ សូមពិនិត្យសំណួរខុសខាងក្រោមដើម្បីពង្រឹងបន្ថែម។';
+  else remark = '📚 ត្រូវពង្រឹងបន្ថែម! សូមអាន Rationale នៃសំណួរខុស រួចចុចធ្វើតេស្តម្តងទៀត។';
+  document.getElementById('finalRemark').textContent = remark;
+
+  const levels = ['Applying', 'Analyzing', 'Evaluating'];
+  const khMap = { Applying: 'ការអនុវត្ត', Analyzing: 'ការវិភាគ', Evaluating: 'ការវាយតម្លៃ' };
+  const statsEl = document.getElementById('bloomStats');
+  statsEl.innerHTML = '';
+  levels.forEach(lvl => {
+    const items = userRecords.filter(r => r.bloom === lvl);
+    const right = items.filter(r => r.isCorrect).length;
+    const tile = document.createElement('div');
+    tile.className = 'stat-tile';
+    tile.innerHTML = `<div class="label">[${lvl} / ${khMap[lvl]}]</div><div class="val">${right} / ${items.length}</div>`;
+    statsEl.appendChild(tile);
+  });
+
+  const missedCount = userRecords.filter(r => !r.isCorrect).length;
+  document.getElementById('filterMissedBtn').textContent = `តែសំណួរខុស (${missedCount})`;
+  renderReview('all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderReview(mode) {
+  document.getElementById('filterAllBtn').classList.toggle('active', mode === 'all');
+  document.getElementById('filterMissedBtn').classList.toggle('active', mode === 'missed');
+
+  const list = document.getElementById('reviewList');
+  const filtered = mode === 'missed' ? userRecords.filter(r => !r.isCorrect) : userRecords;
+  if (filtered.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:var(--success-text);padding:16px;">🎉 គ្មានសំណួរខុសឡើយ! អ្នកឆ្លើយត្រូវទាំងអស់ 100%!</p>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(r => `
+    <div class="review-item ${r.isCorrect ? 'is-correct' : 'is-wrong'}">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="bloom-badge">[${r.bloom} / ${r.bloom_kh}]</span>
+        <span class="topic-tag">${r.topic}</span>
+      </div>
+      <div class="review-q">${r.number}. ${r.question}</div>
+      <div class="review-ans" style="color:${r.isCorrect ? 'var(--success-text)' : 'var(--danger-text)'};">
+        <strong>ចម្លើយរបស់អ្នក៖</strong> ${r.chosenText}
+      </div>
+      ${!r.isCorrect ? `<div class="review-ans" style="color:var(--success-text);"><strong>ចម្លើយត្រឹមត្រូវ៖</strong> ${r.correctText}</div>` : ''}
+      <div class="review-rat"><strong>🔬 Rationale:</strong> ${r.rationale}</div>
+    </div>
+  `).join('');
+}
+
+startQuiz();
+</script>
+</body>
+</html>
